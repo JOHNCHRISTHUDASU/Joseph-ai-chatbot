@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Mobile Responsive Settings -->
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <meta name="theme-color" content="#080b18">
+
+    <title>Joseph AI - Your Intelligent Assistant</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest"
+          href="{{ url_for('static', filename='manifest.json') }}">
+
+    <!-- App Icon -->
+    <link rel="icon"
+          type="image/png"
+          href="{{ url_for('static', filename='icons/icon-192.png') }}">
+
+    <link rel="apple-touch-icon"
+          href="{{ url_for('static', filename='icons/icon-192.png') }}">
+
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">✦</div>
+
+            <span>
+                Joseph<span class="brand-highlight">AI</span>
+            </span>
+
+        </div>
+
+        <div class="sidebar-content">
+
+            <p class="sidebar-label">YOUR WORKSPACE</p>
+
+            <div class="sidebar-item active">
+
+                <span>💬</span>
+
+                <span>AI Assistant</span>
+
+            </div>
+
+            <div class="sidebar-info">
+
+                <div class="online-dot"></div>
+
+                <span>AI Assistant Online</span>
+
+            </div>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="profile">
+
+                <div class="profile-avatar">U</div>
+
+                <div>
+                    <h4>My Workspace</h4>
+                    <p>Personal Assistant</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div class="header-title">
+
+                <div class="mobile-logo">✦</div>
+
+                <div>
+
+                    <h2>Joseph AI</h2>
+
+                    <p>Your intelligent AI assistant</p>
+
+                </div>
+
+            </div>
+
+            <button
+                id="clearBtn"
+                class="clear-btn"
+                onclick="clearChat()"
+                type="button">
+
+                <span>↻</span> Clear Chat
+
+            </button>
+
+        </header>
+
+
+        <!-- CHAT MESSAGES -->
+        <section id="chatBox" class="chat-box">
+
+            <!-- WELCOME SECTION -->
+            <div class="welcome-section">
+
+                <div class="welcome-icon">✦</div>
+
+                <h1>Hello there! 👋</h1>
+
+                <h2>How can I help you today?</h2>
+
+                <p>
+                    I'm Joseph AI, your personal AI assistant.
+                    Ask me anything, explore ideas, learn new things,
+                    or get help with your work.
+                </p>
+
+            </div>
+
+
+            <!-- INITIAL BOT MESSAGE -->
+            <div class="message bot">
+
+                Hello! 👋 Welcome to Joseph AI.
+
+                I'm ready to help you.
+                What would you like to know today?
+
+            </div>
+
+        </section>
+
+
+        <!-- TYPING INDICATOR -->
+        <div class="typing" id="typing">
+
+            <span class="typing-dot"></span>
+
+            <span class="typing-dot"></span>
+
+            <span class="typing-dot"></span>
+
+            <span>Joseph AI is thinking...</span>
+
+        </div>
+
+
+        <!-- MESSAGE INPUT -->
+        <footer class="input-area">
+
+            <div class="input-wrapper">
+
+                <input
+                    type="text"
+                    id="userInput"
+                    placeholder="Ask Joseph AI anything..."
+                    autocomplete="off"
+                    enterkeyhint="send"
+                    aria-label="Type your message"
+                >
+
+                <button
+                    id="sendBtn"
+                    class="send-btn"
+                    onclick="sendMessage()"
+                    type="button"
+                    aria-label="Send message">
+
+                    ➤
+
+                </button>
+
+            </div>
+
+            <p class="input-note">
+
+                ✨ Powered by Groq AI · AI can make mistakes.
+                Verify important information.
+
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+
+<!-- PWA SERVICE WORKER -->
+<script>
+
+if ("serviceWorker" in navigator) {
+
+    window.addEventListener("load", () => {
+
+        navigator.serviceWorker.register("/sw.js")
+
+            .then(() => {
+                console.log("Joseph AI PWA ready");
+            })
+
+            .catch(error => {
+                console.error("PWA registration error:", error);
+            });
+
+    });
+
+}
+
+</script>
+
+</body>
+
+</html>
